@@ -17,6 +17,8 @@ function Landing ()  {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
+  const [showPopUp, setShowPopUp] = useState(false);
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -60,7 +62,7 @@ function Landing ()  {
   const handleSubmitted = async (e) => {
     e.preventDefault();
 
-    const { data, error } = await supabase.from("waiting_list").insert([
+    const { error } = await supabase.from("waiting_list").insert([
       {
         full_name: formData.fullName,
         email: formData.email,
@@ -71,7 +73,7 @@ function Landing ()  {
     ]);
 
     if (!error) {
-      setSubmitted(true);
+      setShowPopUp(true);
       setFormData({
         fullName: "",
         email: "",
@@ -346,7 +348,7 @@ function Landing ()  {
       
 
      <div className="info-community">
-      {submitted ? (
+      {showPopUp ? (
         <div className="joined">
           <div className="joinedImage">
             <img src="mail.png" alt="mail" />
@@ -388,7 +390,7 @@ function Landing ()  {
                     value={formData.fullName}
                     required
                     onChange={handleChange}
-                    disabled={submitted}
+                    disabled={showPopUp}
                   />
                 </div>
                 <div className="label-input-icons">      
@@ -403,7 +405,7 @@ function Landing ()  {
                     value={formData.email}
                     required
                     onChange={handleChange}
-                    disabled={submitted}
+                    disabled={showPopUp}
                   />
                 </div>
                 <div className="label-input-icons">      
@@ -418,7 +420,7 @@ function Landing ()  {
                     value={formData.university}
                     required
                     onChange={handleChange}
-                    disabled={submitted}
+                    disabled={showPopUp}
                   />
                 </div>
                 <div className="label-input-icons">      
@@ -433,7 +435,7 @@ function Landing ()  {
                     value={formData.yearOfStudy} 
                     required
                     onChange={handleChange}
-                    disabled={submitted}
+                    disabled={showPopUp}
                   />
                 </div>
               </div>
