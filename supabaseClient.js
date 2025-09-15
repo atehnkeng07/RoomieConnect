@@ -1,0 +1,6 @@
+import { createClient } from "@supabase/supabase-js";
+
+const SUPABASE_URL = "https://zbdiqtneshppleeiviqn.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpiZGlxdG5lc2hwcGxlZWl2aXFuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc4NjE2NzksImV4cCI6MjA3MzQzNzY3OX0.DJ_UINcpCW8dsMh3ZdDG98UtUMBM0A2YgAjHOtzSvmw";
+
+export const supabase = createClient("https://zbdiqtneshppleeiviqn.supabase.co", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpiZGlxdG5lc2hwcGxlZWl2aXFuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc4NjE2NzksImV4cCI6MjA3MzQzNzY3OX0.DJ_UINcpCW8dsMh3ZdDG98UtUMBM0A2YgAjHOtzSvmw");
